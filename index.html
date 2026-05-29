@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Numeto.in — Certainty in E-Commerce Uncertainty. Intelligent reconciliation and analytics dashboards for Shopify, Amazon, Flipkart, and D2C brands.">
+    <meta name="keywords" content="ecommerce reconciliation, analytics dashboard, Shopify analytics, Amazon seller tools, Flipkart reconciliation, D2C analytics, ecommerce data analysis India">
+    <meta name="author" content="Numeto.in">
+    <title>Numeto.in — Certainty in E-Commerce Uncertainty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --header-bg: #1a1a1a;
+            --sidebar-bg: #ebebeb;
+            --page-bg: #f1f1f1;
+            --card-bg: #ffffff;
+            --accent-green: #1a7a3a;
+            --accent-green-hover: #145e2d;
+            --accent-green-light: #e8f5ec;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-tertiary: #6e6e6e;
+            --text-muted: #8c8c8c;
+            --border-subtle: #e0e0e0;
+            --border-light: #e8e8e8;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition-fast: 0.15s ease;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --whatsapp-green: #25D366;
+            --max-width: 1200px;
+            --nav-height: 64px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--page-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            letter-spacing: -0.011em;
+        }
+
+        /* ────────────────── NAVIGATION ────────────────── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: box-shadow var(--transition-smooth);
+        }
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+        }
+        .nav-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .nav-logo .logo-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            margin-left: 2px;
+            animation: logoPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.7);
+                opacity: 0.5;
+            }
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #c4c4c4;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 450;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+            letter-spacing: -0.005em;
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .nav-cta {
+            background: var(--accent-green) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            padding: 9px 20px !important;
+            border-radius: var(--radius-sm) !important;
+            transition: all var(--transition-smooth) !important;
+            font-size: 0.88rem !important;
+        }
+        .nav-cta:hover {
+            background: var(--accent-green-hover) !important;
+            box-shadow: 0 4px 16px rgba(26, 122, 58, 0.3);
+            transform: translateY(-1px);
+        }
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: #fff;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001;
+			position: relative;
+        }
+        .nav-mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+        .nav-mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--header-bg);
+                flex-direction: column;
+                padding: 20px 24px;
+                gap: 4px;
+                transform: translateY(-150%);
+                transition: transform var(--transition-smooth);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: var(--shadow-xl);
+				z-index: 999;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .nav-links a {
+                width: 100%;
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+            .nav-mobile-toggle {
+                display: flex;
+            }
+            .nav-cta {
+                text-align: center;
+            }
+        }
+
+        /* ────────────────── PAGE CONTAINERS ────────────────── */
+        .page {
+            display: none;
+            animation: fadeSlideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ────────────────── SECTIONS ────────────────── */
+        .section {
+            padding: 80px 32px;
+        }
+        .section-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .section-sm {
+            padding: 50px 32px;
+        }
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+        }
+        .section-heading {
+            font-size: 2.6rem;
+            font-weight: 750;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .section-subheading {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 620px;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .section {
+                padding: 48px 20px;
+            }
+            .section-heading {
+                font-size: 1.9rem;
+            }
+            .section-subheading {
+                font-size: 1rem;
+            }
+        }
+
+        /* ────────────────── HERO (VERTICALLY STACKED) ────────────────── */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+            min-height: auto;
+        }
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 span {
+            color: var(--accent-green);
+            position: relative;
+        }
+        .hero-content .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.55;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all var(--transition-smooth);
+            letter-spacing: -0.005em;
+            border: none;
+            font-family: var(--font-stack);
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--accent-green);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(26, 122, 58, 0.2);
+        }
+        .btn-primary:hover {
+            background: var(--accent-green-hover);
+            box-shadow: 0 6px 20px rgba(26, 122, 58, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #fff;
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-subtle);
+        }
+        .btn-secondary:hover {
+            border-color: #c0c0c0;
+            background: #fafafa;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+        /* The iframe now contains the full illustration HTML */
+        .hero-visual iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: var(--radius-lg);
+            background: #f1f1f1;
+            box-shadow: var(--shadow-md);
+        }
+        @media (max-width: 900px) {
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .hero-visual iframe {
+                height: 340px;
+            }
+        }
+        @media (max-width: 550px) {
+            .hero-visual iframe {
+                height: 260px;
+            }
+        }
+
+        /* ────────────────── MARQUEE ────────────────── */
+        .marquee-section {
+            background: #fff;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 28px 0;
+            overflow: hidden;
+        }
+        .marquee-track {
+            display: flex;
+            gap: 56px;
+            animation: marqueeScroll 20s linear infinite;
+            width: max-content;
+            align-items: center;
+        }
+        .marquee-track span {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4a4a4a;
+            letter-spacing: -0.005em;
+            white-space: nowrap;
+            opacity: 0.75;
+            transition: opacity var(--transition-fast);
+        }
+        .marquee-track span:hover {
+            opacity: 1;
+            color: #1a1a1a;
+        }
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-section:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* ────────────────── PROBLEM SECTION ────────────────── */
+        .problem-visual {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 32px;
+            overflow: hidden;
+        }
+        .problem-visual img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+            display: block;
+        }
+        .problem-caption {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* ────────────────── BEFORE / AFTER ────────────────── */
+        .ba-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 32px;
+        }
+        .ba-col {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-smooth);
+        }
+        .ba-col:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .ba-col.before {
+            border-left: 4px solid #d4a0a0;
+            background: #fefefe;
+        }
+        .ba-col.after {
+            border-left: 4px solid var(--accent-green);
+            background: #fcfdfc;
+        }
+        .ba-col h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ba-col.before h3 {
+            color: #8b3a3a;
+        }
+        .ba-col.after h3 {
+            color: var(--accent-green);
+        }
+        .ba-col h3 .icon-svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        .ba-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ba-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: #f9f9f9;
+            transition: all var(--transition-fast);
+        }
+        .ba-step:hover {
+            background: #f0f0f0;
+            transform: translateX(3px);
+        }
+        .ba-step .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .ba-col.before .step-dot {
+            background: #c0a0a0;
+        }
+        .ba-col.after .step-dot {
+            background: var(--accent-green);
+        }
+        .ba-arrow-down {
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .ba-footnote {
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+        .ba-col.before .ba-footnote {
+            color: #8b3a3a;
+        }
+        .ba-col.after .ba-footnote {
+            color: var(--accent-green);
+        }
+        @media (max-width: 768px) {
+            .ba-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* ────────────────── SOLUTION CARDS ────────────────── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .solution-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-smooth);
+            cursor: default;
+        }
+        .solution-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: #d0d0d0;
+        }
+        .solution-card .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .solution-card .card-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent-green);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .solution-card h4 {
+            font-size: 1rem;
+            font-weight: 650;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+        .solution-card p {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+        @media (max-width: 1000px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 550px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ────────────────── DASHBOARD OWNERSHIP ────────────────── */
+        .ownership-visual {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 32px;
+            border: 1px solid var(--border-light);
+        }
+        .mock-dashboard {
+            background: #f8f8f8;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            width: 220px;
+            height: 160px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all var(--transition-smooth);
+        }
+        .mock-dashboard:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+        .mock-dashboard .mock-bar {
+            height: 10px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            width: 100%;
+        }
+        .mock-dashboard .mock-bar.filled {
+            background: var(--accent-green);
+            width: 65%;
+        }
+        .mock-dashboard .mock-bar.filled2 {
+            background: #2d8a4e;
+            width: 82%;
+        }
+        .mock-dashboard .mock-bar.filled3 {
+            background: #1a7a3a;
+            width: 47%;
+        }
+        .ownership-text {
+            max-width: 200px;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .ownership-text .icon-svg-wrap {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            color: var(--accent-green);
+            margin-top: 2px;
+        }
+
+        /* ────────────────── TESTIMONIALS ────────────────── */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .testimonial-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        .testimonial-card .quote-mark {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--accent-green);
+            opacity: 0.35;
+            font-weight: 700;
+            font-family: Georgia, 'Times New Roman', serif;
+            letter-spacing: -0.03em;
+            user-select: none;
+        }
+        .testimonial-card .quote-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .testimonial-card .attribution {
+            font-weight: 650;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            letter-spacing: -0.005em;
+        }
+        @media (max-width: 900px) {
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        /* ────────────────── FOOTER ────────────────── */
+        .footer {
+            background: #1a1a1a;
+            color: #b0b0b0;
+            padding: 56px 32px 32px;
+        }
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer h4 {
+            color: #fff;
+            font-weight: 650;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+        .footer a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer-disclaimer {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 8px;
+        }
+        .footer-divider {
+            border-top: 1px solid #333;
+            margin-top: 32px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            max-width: var(--max-width);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 700px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* ────────────────── WHATSAPP FAB ────────────────── */
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--whatsapp-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            animation: fabBreathe 2.8s ease-in-out infinite;
+            text-decoration: none;
+        }
+        .whatsapp-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.5);
+            animation-play-state: paused;
+        }
+        .whatsapp-fab svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+        @keyframes fabBreathe {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 10px 36px rgba(37, 211, 102, 0.55);
+                transform: scale(1.06);
+            }
+        }
+        @media (max-width: 600px) {
+            .whatsapp-fab {
+                bottom: 18px;
+                right: 18px;
+                width: 48px;
+                height: 48px;
+            }
+            .whatsapp-fab svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        /* ────────────────── MODAL ────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-smooth);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        .modal-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-container {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            width: 90vw;
+            max-width: 860px;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(20px);
+            transition: transform var(--transition-spring);
+        }
+        .modal-overlay.visible .modal-container {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: #f0f0f0;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            transition: all var(--transition-fast);
+            z-index: 5;
+        }
+        .modal-close:hover {
+            background: #ddd;
+            color: #111;
+        }
+        .modal-iframe-wrapper {
+            width: 100%;
+            aspect-ratio: 800/486;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .modal-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ────────────────── DASHBOARD PAGE ────────────────── */
+        .dashboard-full {
+            background: #1c1c1c;
+            min-height: calc(100vh - var(--nav-height));
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .dashboard-full .db-embed-wrap {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16/10;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+            background: #111;
+        }
+        .dashboard-full .db-embed-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .dashboard-insights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 1100px;
+            width: 100%;
+            margin-top: 24px;
+        }
+        .db-insight-card {
+            background: #2a2a2a;
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            color: #ddd;
+            font-size: 0.85rem;
+            border: 1px solid #3a3a3a;
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .db-insight-card:hover {
+            border-color: #5a5a5a;
+            background: #303030;
+        }
+        .db-insight-card strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        .db-insight-card .db-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+        }
+        .db-insight-card .db-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #8cc9a0;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        @media (max-width: 768px) {
+            .dashboard-insights {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-full {
+                padding: 12px;
+            }
+        }
+
+        /* ────────────────── PRICING PAGE ────────────────── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .pricing-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border: 2px solid var(--accent-green);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.02);
+        }
+        .pricing-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.02) translateY(-3px);
+        }
+        .pricing-card .plan-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.01em;
+        }
+        .pricing-card .plan-price {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+        .pricing-card .plan-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        .pricing-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .pricing-card ul li {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            padding-left: 24px;
+            position: relative;
+        }
+        .pricing-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a7a3a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        .pricing-cta {
+            display: block;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-smooth);
+        }
+        .pricing-cta.primary {
+            background: var(--accent-green);
+            color: #fff;
+        }
+        .pricing-cta.primary:hover {
+            background: var(--accent-green-hover);
+        }
+        .pricing-cta.secondary {
+            background: #f5f5f5;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+        .pricing-cta.secondary:hover {
+            background: #eaeaea;
+        }
+        @media (max-width: 900px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            .pricing-card.featured:hover {
+                transform: translateY(-3px);
+            }
+        }
+        .faq-section {
+            margin-top: 48px;
+            max-width: 700px;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+            padding: 18px 0;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .faq-item:hover {
+            color: var(--accent-green);
+        }
+        .faq-item summary {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: -0.005em;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item p {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        /* ────────────────── ABOUT PAGE ────────────────── */
+        .about-block {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            margin-bottom: 24px;
+            transition: all var(--transition-smooth);
+        }
+        .about-block:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .about-block h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .about-block h3 .about-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .about-block p,
+        .about-block li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .about-block ul {
+            padding-left: 20px;
+        }
+        .about-block ul li {
+            margin-bottom: 6px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+        @media (max-width: 700px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ────────────────── UTILITY ────────────────── */
+        .text-center {
+            text-align: center;
+        }
+        .mt-24 {
+            margin-top: 24px;
+        }
+        .mt-32 {
+            margin-top: 32px;
+        }
+        .mt-48 {
+            margin-top: 48px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+        .divider-light {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 0;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ NAVIGATION ═══════════════ -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" onclick="navigateTo('home')" aria-label="Numeto.in Home">
+                Numeto<span class="logo-dot"></span>in
+            </a>
+            <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" data-page="home" class="active" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#" data-page="dashboard" onclick="navigateTo('dashboard')">Dashboard</a></li>
+                <li><a href="#" data-page="pricing" onclick="navigateTo('pricing')">Pricing</a></li>
+                <li><a href="#" data-page="about" onclick="navigateTo('about')">About</a></li>
+              
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ PAGE 1: HOME ═══════════════ -->
+    <div class="page active" id="page-home">
+        <!-- HERO (Vertically Stacked) -->
+        <section class="section" style="padding-top:50px;padding-bottom:50px;">
+            <div class="section-inner">
+                <div class="hero-grid">
+                    <!-- Part 1: Text Content -->
+                    <div class="hero-content">
+                        <p class="section-label">Operational Intelligence Platform</p>
+                        <h1>Save money and time. <span>Together.</span></h1>
+                        <p class="hero-subtitle">Transform chaotic e-commerce reports into operational clarity, accurate reconciliation, and actionable insights.</p>
+                        <div class="hero-buttons">
+                            <a href="https://wa.me/919460946036?text=Hi%20Numeto.in%20team%2C%20I'd%20like%20to%20know%20more" target="_blank" rel="noopener" class="btn btn-primary">Connect on WhatsApp</a>
+                            <button class="btn btn-secondary" onclick="openDashboardModal()" aria-label="View Interactive Dashboard">View Interactive Dashboard</button>
+                        </div>
+                    </div>
+                    <!-- Part 2: Hero Illustration (embedded directly) -->
+                    <div class="hero-visual">
+                        <iframe
+                        id="hero-illustration-iframe"
+                        title="Numeto.in Product Animation"
+                        style="width:100%;height:500px;border:none;border-radius:16px;background:#f1f1f1;box-shadow:0 4px 12px rgba(0,0,0,0.06);"
+                        loading="lazy"
+                        srcdoc='<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{background:#f1f1f1;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:854px;height:480px;background:#f1f1f1;overflow:hidden;border-radius:6px;box-shadow:0 32px 96px rgba(0,0,0,.65)}
+#s1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f1f1f1;opacity:1}
+#reconcile-btn{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;font-weight:600;color:#1a1a1a;background:#95bf47;border:2px solid #1a1a1a;border-radius:5px;padding:11px 28px;cursor:default;letter-spacing:.15px;box-shadow:3px 3px 0 #1a1a1a;transition:box-shadow .07s,transform .07s}
+#reconcile-btn.pressed{box-shadow:1px 1px 0 #1a1a1a;transform:translate(2px,2px)}
+.cur{position:absolute;pointer-events:none;z-index:999}
+.cur svg{display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+#s2{position:absolute;inset:0;background:#f1f1f1;opacity:0;pointer-events:none}
+#s2 canvas{position:absolute;inset:0}
+#s3{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+.db{display:flex;flex-direction:column;height:100%}
+.db-hdr{height:44px;background:#1a1a1a;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+.db-brand{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;font-weight:700;color:#95bf47;letter-spacing:.6px}
+.hbg{display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.hbg span{display:block;width:17px;height:1.5px;background:#f1f1f1;border-radius:2px}
+.db-body{flex:1;display:flex;overflow:hidden}
+.db-sb{width:48px;background:#1a1a1a;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:20px;flex-shrink:0}
+.sb-ic{width:20px;height:20px;display:flex;align-items:center;justify-content:center;opacity:.45;cursor:pointer;transition:opacity .2s}
+.sb-ic.on{opacity:1}
+.sb-ic svg{width:18px;height:18px;stroke:#f1f1f1;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.db-main{flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:#f1f1f1}
+.kpi-row{display:flex;gap:12px;flex-shrink:0}
+.kpi{flex:1;background:#fff;border:1px solid #e4e4e4;border-radius:9px;padding:13px 16px;opacity:0;transform:translateY(10px);transition:opacity .38s ease,transform .38s ease}
+.kpi.on{opacity:1;transform:translateY(0)}
+.kpi-lbl{font-size:9px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:700;color:#212B36;line-height:1}
+.kpi-sub{font-size:9px;font-weight:500;color:#1a7a3a;margin-top:4px}
+.chart-box{flex:1;background:#fff;border:1px solid #e4e4e4;border-radius:9px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px;min-height:0;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.chart-box.on{opacity:1;transform:translateY(0)}
+.chart-hdr{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chart-ttl{font-size:11px;font-weight:600;color:#212B36;letter-spacing:.1px}
+.chart-leg{display:flex;gap:14px}
+.leg-it{display:flex;align-items:center;gap:5px;font-size:9px;color:#888}
+.leg-dot{width:7px;height:7px;border-radius:50%}
+.chart-area{flex:1;position:relative;min-height:0;overflow:hidden}
+.chart-area canvas{position:absolute;inset:0;width:100% !important;height:100% !important}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="s1">
+<button id="reconcile-btn">Reconcile</button>
+<div class="cur" id="cur">
+<svg width="25" height="25" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+<polygon points="5,2 5,24 10,18 14,26 17,24.5 13,17 20,17" fill="#000000"/>
+</svg>
+</div>
+</div>
+<div id="s2"><canvas id="s2c" width="854" height="480"></canvas></div>
+<div id="s3">
+<div class="db">
+<div class="db-hdr">
+<div class="db-brand">Numeto.in</div>
+<div class="hbg"><span></span><span></span><span></span></div>
+</div>
+<div class="db-body">
+<div class="db-sb">
+<div class="sb-ic on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+<div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+<div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M12 20V8m-4 12V12m8 8V4"/></svg></div>
+<div class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg></div>
+<div class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 18.66l-1.41 1.41M22 12h-2M4 12H2M19.07 19.07l-1.41-1.41M5.34 5.34L3.93 3.93"/></svg></div>
+</div>
+<div class="db-main">
+<div class="kpi-row">
+<div class="kpi" id="k1"><div class="kpi-lbl">Total Revenue</div><div class="kpi-val">&#8377;24.6L</div><div class="kpi-sub">&#9650; 12.4% this month</div></div>
+<div class="kpi" id="k2"><div class="kpi-lbl">Total Orders</div><div class="kpi-val">8,342</div><div class="kpi-sub">&#9650; 8.1% vs last month</div></div>
+<div class="kpi" id="k3"><div class="kpi-lbl">Avg. Order Value</div><div class="kpi-val">&#8377;2,948</div><div class="kpi-sub">&#9650; 3.9% vs last month</div></div>
+<div class="kpi" id="k4"><div class="kpi-lbl">Active Platforms</div><div class="kpi-val">5</div><div class="kpi-sub">All synced today</div></div>
+</div>
+<div class="chart-box" id="cbox">
+<div class="chart-hdr">
+<div class="chart-ttl">Sales &amp; Revenue &#8212; Last 6 Months</div>
+<div class="chart-leg">
+<div class="leg-it"><div class="leg-dot" style="background:#95bf47"></div>Sales (units)</div>
+<div class="leg-it"><div class="leg-dot" style="background:#212B36"></div>Revenue (&#8377;L)</div>
+</div>
+</div>
+<div class="chart-area"><canvas id="lc"></canvas></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var $ = function(id){return document.getElementById(id);};
+var lerp = function(a,b,t){return a+(b-a)*t;};
+var clamp = function(t,lo,hi){lo=lo===undefined?0:lo;hi=hi===undefined?1:hi;return Math.max(lo,Math.min(hi,t));};
+var ease = function(t){t=clamp(t);return t<.5?2*t*t:-1+(4-2*t)*t;};
+var easeOut = function(t){t=clamp(t);return 1-(1-t)*(1-t);};
+function makeRng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/4294967296;};}
+var rng=makeRng(7331);
+var c2=$("s2c");
+var cx=c2.getContext("2d");
+var W=854,H=480;
+var AB={x:605,y:H/2-41,w:167,h:82,rx:12};
+var PLATS=["Amazon","Meesho","Shopify","Myntra","Flipkart"];
+var BOX_W=132,BOX_H=32;
+var leftZone={xMin:125,xMax:175,yStart:50,yEnd:430};
+var platData=PLATS.map(function(name,i){
+    var frac=(i+0.5)/PLATS.length;
+    var baseY=leftZone.yStart+frac*(leftZone.yEnd-leftZone.yStart);
+    var y=baseY+(rng()-0.5)*40;
+    var x=leftZone.xMin+rng()*(leftZone.xMax-leftZone.xMin);
+    var srcX=x+BOX_W;
+    var srcY=y+BOX_H/2;
+    var dstX=AB.x;
+    var dstY=AB.y+AB.h/2;
+    var cp1x=srcX+53+rng()*195;
+    var cp1y=srcY+(rng()-.5)*300;
+    var cp2x=dstX-53-rng()*195;
+    var cp2y=dstY+(rng()-.5)*300;
+    return {name:name,x:x,y:y,srcX:srcX,srcY:srcY,dstX:dstX,dstY:dstY,cp1x:cp1x,cp1y:cp1y,cp2x:cp2x,cp2y:cp2y};
+});
+function bezPt(p,t){
+    var m=1-t;
+    return{x:m*m*m*p.srcX+3*m*m*t*p.cp1x+3*m*t*t*p.cp2x+t*t*t*p.dstX,
+           y:m*m*m*p.srcY+3*m*m*t*p.cp1y+3*m*t*t*p.cp2y+t*t*t*p.dstY};
+}
+function rr(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+    ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);
+    ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);
+    ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);
+    ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+}
+function drawArrow(ctx,p,t,dashOffset){
+    if(t<=0)return;
+    var N=100;
+    var n=Math.max(1,Math.floor(t*N));
+    ctx.save();
+    ctx.strokeStyle="#1a1a1a";ctx.lineWidth=1.5;
+    ctx.setLineDash([6,4]);ctx.lineDashOffset=-dashOffset;
+    ctx.globalAlpha=0.8;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();
+    var p0=bezPt(p,0);ctx.moveTo(p0.x,p0.y);
+    for(var i=1;i<=n;i++){var pt=bezPt(p,Math.min(1,i/N));ctx.lineTo(pt.x,pt.y);}
+    ctx.stroke();ctx.setLineDash([]);
+    if(n>=3){
+        var tip=bezPt(p,Math.min(1,n/N));
+        var prev=bezPt(p,Math.min(1,Math.max(0,(n-4)/N)));
+        var ang=Math.atan2(tip.y-prev.y,tip.x-prev.x);
+        var L=9,S=0.45;
+        ctx.globalAlpha=0.92;ctx.fillStyle="#1a1a1a";
+        ctx.beginPath();
+        ctx.moveTo(tip.x,tip.y);
+        ctx.lineTo(tip.x-L*Math.cos(ang-S),tip.y-L*Math.sin(ang-S));
+        ctx.lineTo(tip.x-L*Math.cos(ang+S),tip.y-L*Math.sin(ang+S));
+        ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
+}
+function drawS2(localT){
+    cx.clearRect(0,0,W,H);
+    var abAlpha=clamp(localT*12);
+    cx.save();
+    cx.globalAlpha=abAlpha;
+    cx.shadowColor="rgba(0,0,0,0.35)";cx.shadowBlur=20;cx.shadowOffsetX=0;cx.shadowOffsetY=6;
+    cx.fillStyle="#1a1a1a";
+    rr(cx,AB.x,AB.y,AB.w,AB.h,AB.rx);cx.fill();
+    cx.shadowColor="transparent";cx.shadowBlur=0;cx.shadowOffsetX=0;cx.shadowOffsetY=0;
+    cx.strokeStyle="#1a1a1a";cx.lineWidth=2;
+    rr(cx,AB.x,AB.y,AB.w,AB.h,AB.rx);cx.stroke();
+    cx.fillStyle="#f1f1f1";
+    cx.font="700 20px Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif";
+    cx.textAlign="center";cx.textBaseline="middle";
+    cx.fillText("ANALYSIS",AB.x+AB.w/2,AB.y+AB.h/2-10);
+    cx.font="500 12px Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif";
+    cx.fillStyle="#cccccc";
+    cx.fillText("Multi-channel engine",AB.x+AB.w/2,AB.y+AB.h/2+16);
+    cx.restore();
+    var BOX_END=0.45,ARR_END=1.0;
+    platData.forEach(function(p,i){
+        var bStart=i*BOX_END/PLATS.length;
+        var bT=clamp((localT-bStart)/(BOX_END/PLATS.length*0.7));
+        if(bT>0){
+            cx.save();cx.globalAlpha=ease(bT);
+            cx.shadowColor="rgba(0,0,0,0.2)";cx.shadowBlur=8;cx.shadowOffsetX=4;cx.shadowOffsetY=4;
+            cx.fillStyle="#ffffff";cx.strokeStyle="#1a1a1a";cx.lineWidth=1.5;
+            rr(cx,p.x,p.y,BOX_W,BOX_H,7);cx.fill();
+            cx.shadowColor="transparent";cx.shadowBlur=0;cx.shadowOffsetX=0;cx.shadowOffsetY=0;
+            cx.stroke();
+            cx.fillStyle="#212B36";
+            cx.font="500 11px Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif";
+            cx.textAlign="center";cx.textBaseline="middle";
+            cx.fillText(p.name,p.x+BOX_W/2,p.y+BOX_H/2);
+            cx.restore();
+        }
+        var aStart=bStart+0.06;
+        var aT=clamp((localT-aStart)/(ARR_END-aStart));
+        var dashOff=localT*120;
+        if(aT>0) drawArrow(cx,p,easeOut(aT),dashOff);
+    });
+}
+var months=["Jan","Feb","Mar","Apr","May","Jun"];
+var salesD=[320,410,380,520,490,610];
+var revenD=[8.2,10.4,9.6,13.1,12.4,15.3];
+function drawLineChart(progress){
+    var cv=$("lc");if(!cv)return;
+    var par=cv.parentElement;
+    var cw=par.offsetWidth||par.clientWidth||400;
+    var ch=par.offsetHeight||par.clientHeight||140;
+    if(cw<10||ch<10)return;
+    var dpr=window.devicePixelRatio||1;
+    var needW=Math.round(cw*dpr);
+    var needH=Math.round(ch*dpr);
+    if(cv.width!==needW||cv.height!==needH){
+        cv.width=needW;
+        cv.height=needH;
+    }
+    var ctx=cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,cw,ch);
+    var P={t:7,r:12,b:23,l:38};
+    var gw=cw-P.l-P.r,gh=ch-P.t-P.b;
+    var sMax=700,sMin=250,rMax=17,rMin=7;
+    var sx=function(i){return P.l+i/(months.length-1)*gw;};
+    var syS=function(v){return P.t+gh*(1-(v-sMin)/(sMax-sMin));};
+    var syR=function(v){return P.t+gh*(1-(v-rMin)/(rMax-rMin));};
+    var nF=months.length-1;
+    var nPts=Math.floor(clamp(progress)*nF)+1;
+    var sub=clamp(progress*nF-(nPts-1));
+    ctx.strokeStyle="#ececec";ctx.lineWidth=.8;
+    for(var gi=0;gi<=4;gi++){var gy=P.t+gi/4*gh;ctx.beginPath();ctx.moveTo(P.l,gy);ctx.lineTo(P.l+gw,gy);ctx.stroke();}
+    ctx.fillStyle="#bbb";ctx.font="400 8px Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif";ctx.textAlign="center";
+    months.forEach(function(m,i){ctx.fillText(m,sx(i),P.t+gh+16);});
+    ctx.fillStyle="#bbb";ctx.textAlign="right";
+    [300,400,500,600].forEach(function(v){ctx.fillText(v,P.l-4,syS(v)+3);});
+    var tipX=nPts<=nF?lerp(sx(nPts-1),sx(nPts),sub):sx(nF);
+    var tipYs=nPts<=nF?lerp(syS(salesD[nPts-1]),syS(salesD[nPts]||salesD[nF]),sub):syS(salesD[nF]);
+    ctx.save();
+    ctx.beginPath();
+    for(var si=0;si<nPts;si++){si?ctx.lineTo(sx(si),syS(salesD[si])):ctx.moveTo(sx(si),syS(salesD[si]));}
+    if(nPts<=nF&&sub>0) ctx.lineTo(tipX,tipYs);
+    ctx.lineTo(tipX,P.t+gh);ctx.lineTo(P.l,P.t+gh);ctx.closePath();
+    ctx.fillStyle="rgba(149,191,71,0.13)";ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle="#1a7a3a";ctx.lineWidth=2;ctx.lineJoin="round";ctx.lineCap="round";
+    ctx.beginPath();
+    for(var si2=0;si2<nPts;si2++){si2?ctx.lineTo(sx(si2),syS(salesD[si2])):ctx.moveTo(sx(si2),syS(salesD[si2]));}
+    if(nPts<=nF&&sub>0) ctx.lineTo(tipX,tipYs);
+    ctx.stroke();ctx.restore();
+    var tipYr=nPts<=nF?lerp(syR(revenD[nPts-1]),syR(revenD[nPts]||revenD[nF]),sub):syR(revenD[nF]);
+    ctx.save();
+    ctx.strokeStyle="#212B36";ctx.lineWidth=2;ctx.lineJoin="round";ctx.lineCap="round";
+    ctx.setLineDash([5,4]);
+    ctx.beginPath();
+    for(var ri=0;ri<nPts;ri++){ri?ctx.lineTo(sx(ri),syR(revenD[ri])):ctx.moveTo(sx(ri),syR(revenD[ri]));}
+    if(nPts<=nF&&sub>0) ctx.lineTo(tipX,tipYr);
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    for(var di=0;di<nPts;di++){
+        ctx.beginPath();ctx.arc(sx(di),syS(salesD[di]),3,0,Math.PI*2);ctx.fillStyle="#1a7a3a";ctx.fill();
+        ctx.beginPath();ctx.arc(sx(di),syR(revenD[di]),3,0,Math.PI*2);ctx.fillStyle="#212B36";ctx.fill();
+    }
+}
+var curEl=$("cur");
+var btnEl=$("reconcile-btn");
+function getCursorInit(){
+    var s=$("stage").getBoundingClientRect();
+    return{x:s.width*0.74,y:s.height*0.20};
+}
+function getBtnAim(){
+    var s=$("stage").getBoundingClientRect();
+    var b=btnEl.getBoundingClientRect();
+    return{x:b.left-s.left+b.width*0.28,y:b.top-s.top+b.height*0.46};
+}
+function updateCursor(localT){
+    var aim=getBtnAim();
+    var init=getCursorInit();
+    var x,y;
+    if(localT<0.55){var t=ease(localT/0.55);x=lerp(init.x,aim.x,t);y=lerp(init.y,aim.y,t);btnEl.classList.remove("pressed");}
+    else if(localT<0.72){x=aim.x;y=aim.y;btnEl.classList.remove("pressed");}
+    else if(localT<0.87){x=aim.x;y=aim.y;btnEl.classList.add("pressed");}
+    else{x=aim.x;y=aim.y;btnEl.classList.remove("pressed");}
+    curEl.style.left=x+"px";curEl.style.top=y+"px";
+}
+var SCENE=[
+    {id:"s1",start:0,   end:2.1, fadeIn:.15,fadeOut:.35},
+    {id:"s2",start:1.8, end:7.4, fadeIn:.30,fadeOut:.40},
+    {id:"s3",start:7.0, end:13.0,fadeIn:.50,fadeOut:0},
+];
+var TOTAL=13000;
+var t0=null;
+var loopTimer=null;
+function sceneAlpha(sc,elapsed){
+    var s=sc.start*1000,e=sc.end*1000;
+    var fi=sc.fadeIn*1000,fo=sc.fadeOut*1000;
+    if(elapsed<s||elapsed>e+fo)return 0;
+    if(elapsed<s+fi)return easeOut((elapsed-s)/fi);
+    if(fo>0&&elapsed>e-fo)return easeOut(1-(elapsed-(e-fo))/fo);
+    return 1;
+}
+function restartAnim(){
+    if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
+    t0=null;
+    SCENE.forEach(function(sc){
+        var el=$(sc.id);
+        el.style.opacity=0;el.style.pointerEvents="none";
+    });
+    $("s1").style.opacity=1;$("s1").style.pointerEvents="auto";
+    ["k1","k2","k3","k4"].forEach(function(id){$(id).classList.remove("on");});
+    $("cbox").classList.remove("on");
+    var init=getCursorInit();
+    curEl.style.left=init.x+"px";curEl.style.top=init.y+"px";
+    btnEl.classList.remove("pressed");
+    cx.clearRect(0,0,W,H);
+    var lc=$("lc");
+    if(lc){var lctx=lc.getContext("2d");lctx.clearRect(0,0,lc.width,lc.height);}
+    requestAnimationFrame(raf);
+}
+function raf(ts){
+    if(!t0) t0=ts;
+    var elapsed=ts-t0;
+    SCENE.forEach(function(sc){
+        var a=sceneAlpha(sc,elapsed);
+        var el=$(sc.id);
+        el.style.opacity=a;
+        el.style.pointerEvents=a>0.05?"auto":"none";
+    });
+    if(elapsed<2500){
+        var lT=clamp(elapsed/2100);
+        updateCursor(lT);
+    }
+    var s2start=1.8*1000,s2end=7.4*1000;
+    if(elapsed>=s2start&&elapsed<=s2end+500){
+        var lT2=clamp((elapsed-s2start)/(s2end-s2start));
+        drawS2(lT2);
+    }
+    var s3start=7.0*1000;
+    if(elapsed>=s3start){
+        var animT=clamp((elapsed-s3start)/3000);
+        ["k1","k2","k3","k4"].forEach(function(id,i){
+            if(animT>i*0.16) $(id).classList.add("on");
+        });
+        if(animT>0.45){
+            $("cbox").classList.add("on");
+            var chartProgress=ease(clamp((animT-0.45)/0.55));
+            drawLineChart(chartProgress);
+        }
+    }
+    if(elapsed<TOTAL+800){
+        requestAnimationFrame(raf);
+    } else {
+        drawLineChart(1);drawS2(1);
+        loopTimer=setTimeout(restartAnim,1800);
+    }
+}
+window.addEventListener("load",function(){
+    var init=getCursorInit();
+    curEl.style.left=init.x+"px";
+    curEl.style.top=init.y+"px";
+    setTimeout(function(){requestAnimationFrame(raf);},300);
+});
+document.addEventListener("contextmenu",function(e){e.preventDefault();return false;});
+})();
+</script>
+</body>
+</html>'
+                        >
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee-section" aria-label="Supported platforms">
+            <div class="marquee-track" id="marqueeTrack">
+                <span>Shopify</span><span>·</span><span>Amazon.in</span><span>·</span><span>Flipkart</span><span>·</span>
+                <span>Myntra</span><span>·</span><span>Meesho</span><span>·</span><span>AJIO</span><span>·</span>
+                <span>Shopify</span><span>·</span><span>Amazon.in</span><span>·</span><span>Flipkart</span><span>·</span>
+                <span>Myntra</span><span>·</span><span>Meesho</span><span>·</span><span>AJIO</span>
+            </div>
+        </div>
+
+        <!-- PROBLEM SECTION (Image replaces cards) -->
+        <section class="section" style="background:#fafafa;">
+            <div class="section-inner">
+                <p class="section-label">The Pain of E-Commerce Data</p>
+                <h2 class="section-heading">Your data is scattered. Your clarity is missing.</h2>
+                <p class="section-subheading">Marketplace reports don't talk to each other. Settlements are opaque. Returns eat into margins silently. You're left guessing.</p>
+                <div class="problem-visual">
+                    <img
+                    src="https://www.dropbox.com/scl/fi/vzt9v9szubvbbf0rkf1ua/Problem-section.png?rlkey=mtn97blnu89x24sktf5xg5zgq&st=153q2mpp&dl=1"
+                    alt="E-commerce data chaos visualization: scattered orders, spreadsheets, returns, and settlements creating confusion"
+                    loading="lazy"
+                    style="max-width:100%;height:auto;border-radius:8px;"
+                    onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'padding:40px;text-align:center;color:#888;border:2px dashed #d0d0d0;border-radius:12px;\'><p>📷 Problem Section Image</p><p style=\'font-size:0.85rem;\'>Replace the <code>src</code> in the <code>&lt;img&gt;</code> tag with your image URL.</p></div>';"
+                    >
+                </div>
+                <p class="problem-caption">Disconnected data sources lead to missed claims, hidden fees, and profitability blind spots.</p>
+            </div>
+        </section>
+
+        <!-- BEFORE VS AFTER -->
+        <section class="section">
+            <div class="section-inner">
+                <p class="section-label">Transformation</p>
+                <h2 class="section-heading">Before Numeto.in → After Numeto.in</h2>
+                <div class="ba-grid">
+                    <div class="ba-col before">
+                        <h3>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#8b3a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            Before: Oversimplified &amp; Dangerous
+                        </h3>
+                        <div class="ba-flow">
+                            <div class="ba-step"><span class="step-dot"></span>Sales</div>
+                            <div class="ba-arrow-down">↓</div>
+                            <div class="ba-step"><span class="step-dot"></span>Order Delivered</div>
+                            <div class="ba-arrow-down">↓</div>
+                            <div class="ba-step"><span class="step-dot"></span>Settlement</div>
+                        </div>
+                        <p class="ba-footnote">Returns? Fees? Claims? Lost in the gaps.</p>
+                    </div>
+                    <div class="ba-col after">
+                        <h3>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#1a7a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            After: Structured &amp; Intelligent
+                        </h3>
+                        <div class="ba-flow">
+                            <div class="ba-step"><span class="step-dot"></span>Sales → Record Keeping</div>
+                            <div class="ba-step"><span class="step-dot"></span>Delivered / Return / RTO / Cancelled / Lost</div>
+                            <div class="ba-step"><span class="step-dot"></span>Lost / Claims / Wrong Returns</div>
+                            <div class="ba-step"><span class="step-dot"></span>Actual Settlement</div>
+                            <div class="ba-step"><span class="step-dot"></span>Profitability &amp; Hero Product Insights</div>
+                        </div>
+                        <p class="ba-footnote">Every rupee tracked. Every SKU accounted for.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTION SECTION -->
+        <section class="section" style="background:#fff;">
+            <div class="section-inner">
+                <p class="section-label">The Numeto.in Solution</p>
+                <h2 class="section-heading">One dashboard. Absolute clarity. Informed decisions.</h2>
+                <p class="section-subheading">Track every rupee, every SKU, every return, and every settlement with confidence.</p>
+                <div class="cards-grid">
+                    <div class="solution-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </div>
+                        <h4>Unpaid Order Tracking</h4>
+                        <p>Identify orders where payment hasn't been received. Stop revenue leakage before it compounds.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                            </svg>
+                        </div>
+                        <h4>SKU Profitability</h4>
+                        <p>Know exactly which products make you money — and which ones silently drain your margins.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <h4>Hidden Fee Detection</h4>
+                        <p>Marketplace fees are complex. We surface the ones that erode your bottom line without you noticing.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                            </svg>
+                        </div>
+                        <h4>Accurate Settlement Prediction</h4>
+                        <p>Stop guessing what you'll receive. Know your expected settlement with precision before it arrives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD OWNERSHIP -->
+        <section class="section">
+            <div class="section-inner text-center">
+                <p class="section-label">Ownership &amp; Continuity</p>
+                <h2 class="section-heading">An Excel Dashboard. Forever yours to keep.</h2>
+                <p class="section-subheading" style="margin:0 auto;">Look back at your business performance with clarity anytime you need. Historical intelligence that grows with you.</p>
+                <div class="ownership-visual">
+                    <div class="mock-dashboard">
+                        <div class="mock-bar filled"></div>
+                        <div class="mock-bar filled2"></div>
+                        <div class="mock-bar"></div>
+                        <div class="mock-bar filled3"></div>
+                        <div class="mock-bar filled"></div>
+                    </div>
+                    <div class="mock-dashboard" style="width:260px;height:180px;">
+                        <div class="mock-bar filled2"></div>
+                        <div class="mock-bar filled"></div>
+                        <div class="mock-bar filled3"></div>
+                        <div class="mock-bar"></div>
+                        <div class="mock-bar filled2"></div>
+                        <div class="mock-bar filled"></div>
+                    </div>
+                    <div class="ownership-text">
+                        <span class="icon-svg-wrap">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a7a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p style="font-weight:700;font-size:1rem;color:var(--text-primary);">Yours. Always.</p>
+                            <p style="font-size:0.85rem;color:var(--text-tertiary);">Historical intelligence at your fingertips — accessible whenever you need clarity on past performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section" style="background:#fff;">
+            <div class="section-inner">
+                <p class="section-label">Trusted by E-Commerce Leaders</p>
+                <h2 class="section-heading">What our clients say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <span class="quote-mark">&ldquo;</span>
+                        <p class="quote-text">E-commerce is very unpredictable. Numeto.in offered a degree of certainty when it comes to our business performance tracking and payment prediction.</p>
+                        <span class="attribution">Director @ Kesula Textiles</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <span class="quote-mark">&ldquo;</span>
+                        <p class="quote-text">We appreciated the honesty of the team. The reports provided by Numeto.in were an eye-opener and became a deciding factor in redefining our approach to e-commerce business.</p>
+                        <span class="attribution">Founder @ ANC Exclusives</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <span class="quote-mark">&ldquo;</span>
+                        <p class="quote-text">We were amazed by the interactivity of the dashboards. They tell the complete story of the business at a glance.</p>
+                        <span class="attribution">Founder @ Sanganer Clothing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>
+                    <h4>Numeto<span style="color:var(--accent-green);">.</span>in</h4>
+                    <p style="font-size:0.9rem;">Certainty in E-Commerce Uncertainty</p>
+                    <p class="footer-disclaimer">Numeto.in is not affiliated with any e-commerce platform.</p>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <p><a href="#" onclick="navigateTo('home')">Home</a></p>
+                    <p><a href="#" onclick="navigateTo('dashboard')">Dashboard</a></p>
+                    <p><a href="#" onclick="navigateTo('pricing')">Pricing</a></p>
+                    <p><a href="#" onclick="navigateTo('about')">About</a></p>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <p><a href="https://wa.me/919460946036?text=Hi%20Numeto.in%20team" target="_blank" rel="noopener">WhatsApp</a></p>
+                    <p><a href="mailto:analyst-numeto@outlook.com">Email Us</a></p>
+                </div>
+            </div>
+            <div class="footer-divider">© 2026 Numeto.in. All rights reserved. Built for e-commerce clarity.</div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════ PAGE 2: INTERACTIVE DASHBOARD ═══════════════ -->
+    <div class="page" id="page-dashboard">
+        <section class="dashboard-full">
+            <div style="max-width:1100px;width:100%;text-align:center;margin-bottom:16px;">
+                <p style="color:#aaa;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;">Data Command Center</p>
+                <h2 style="color:#fff;font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;">Interactive Power BI Dashboard</h2>
+            </div>
+            <div class="db-embed-wrap">
+                <iframe title="Numeto.in Interactive Dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiNDY2YjJjNTYtNzY5NC00MjlkLWIyNmItOWQ4ZDExYzkwNjIzIiwidCI6ImRlZmQ3YTE3LWZhZWUtNGE0Mi1hZDMwLWU5Yzk2YmU2NDA1ZCJ9" frameborder="0" allowFullScreen="true"></iframe>
+            </div>
+            <div class="dashboard-insights">
+                <div class="db-insight-card">
+                    <span class="db-icon">
+                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <div>
+                        <strong>Real-Time Visibility</strong>
+                        Drill down into SKU-level performance, settlement status, and return patterns — all in one view.
+                    </div>
+                </div>
+                <div class="db-insight-card">
+                    <span class="db-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <div>
+                        <strong>Hidden Fee Detection</strong>
+                        Automatically flag discrepancies between expected and actual settlements across marketplaces.
+                    </div>
+                </div>
+                <div class="db-insight-card">
+                    <span class="db-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                    <div>
+                        <strong>Historical Intelligence</strong>
+                        Compare performance across time periods. Spot trends before they become problems.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════ PAGE 3: PRICING ═══════════════ -->
+    <div class="page" id="page-pricing">
+        <section class="section">
+            <div class="section-inner">
+                <p class="section-label">Pricing</p>
+                <h2 class="section-heading">Invest in clarity. Reduce leakages. Scale confidently.</h2>
+                <p class="section-subheading">Every plan is designed to deliver operational visibility and financial control — not just another report.</p>
+                <div class="pricing-grid mt-32">
+                    <div class="pricing-card">
+                        <span class="plan-name">Starter</span>
+                        <div class="plan-price">₹3,000+<span>/per account/month</span></div>
+                        <ul>
+                            <li>Monthly reconciliation dashboard</li>
+                            <li>Revenue leakage snapshot</li>
+                            <li>SKU profitability snapshot</li>
+                            <li>Email support</li>
+                            <li>Excel dashboard — yours to keep</li>
+                        </ul>
+                        <a href="https://wa.me/919460946036?text=Hi%2C%20I'm%20interested%20in%20the%20Starter%20plan" target="_blank" rel="noopener" class="pricing-cta secondary">Get Started</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <span class="plan-name" style="color:var(--accent-green);">Growth</span>
+                        <div class="plan-price">₹10,000+<span>/month</span></div>
+                        <ul>
+                            <li>Monthly reconciliation dashboard</li>
+                            <li>Up to 3 marketplaces (except shopify)</li>
+                            <li>SKU profitability + hero product insights</li>
+                            <li>Upto 3 additional open ended queries</li>
+                            <li>Excel dashboard — yours to keep</li>
+                        </ul>
+                        <a href="https://wa.me/919460946036?text=Hi%2C%20I'm%20interested%20in%20the%20Growth%20plan" target="_blank" rel="noopener" class="pricing-cta primary">Get Started</a>
+                    </div>
+                    <div class="pricing-card">
+                        <span class="plan-name">Annual</span>
+                        <div class="plan-price">₹30,000<span>/per account/year</span></div>
+                        <ul>
+                            <li>Weakly dashboard updates</li>
+                            <li>Time intelligent dashboard</li>
+                            <li>Android e-commerce app</li>
+                            <li>Upto 5 additional open ended queries</li>
+                            <li>Granular performance insights</li>
+                            <li>Full ownership of all dashboards</li>
+                        </ul>
+                        <a href="https://wa.me/919460946036?text=Hi%2C%20I'd%20like%20to%20discuss%20the%20Annual%20plan" target="_blank" rel="noopener" class="pricing-cta secondary">Contact Us</a>
+                    </div>
+                </div>
+                <div class="faq-section mt-48">
+                    <h3 style="font-weight:700;font-size:1.2rem;margin-bottom:16px;">Frequently Asked Questions</h3>
+                    <details class="faq-item">
+                        <summary>How does onboarding work? <span>+</span></summary>
+                        <p>As soon as you hire our services, We will do one time setup at your office reports to save market place reports securely. Within 5 business days, you receive your first dashboard. No technical setup required from your side.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do I need to share my marketplace credentials? <span>+</span></summary>
+                        <p>No. We work with exported reports that you already have access to. Your credentials remain private and secure.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What makes Numeto.in different from hiring an analyst? <span>+</span></summary>
+                        <p>An analyst gives you a one-time report. We give you a living dashboard system that updates regularly, plus you own the Excel file forever — no dependency, no lock-in.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I cancel anytime? <span>+</span></summary>
+                        <p>Yes. And you keep every dashboard that's been created up to that point. No data hostage situation.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-inner">
+                <div><h4>Numeto<span style="color:var(--accent-green);">.</span>in</h4><p>Certainty in E-Commerce Uncertainty</p><p class="footer-disclaimer">Numeto.in is not affiliated with any e-commerce platform.</p></div>
+                <div><h4>Pages</h4><p><a href="#" onclick="navigateTo('home')">Home</a></p><p><a href="#" onclick="navigateTo('dashboard')">Dashboard</a></p><p><a href="#" onclick="navigateTo('pricing')">Pricing</a></p><p><a href="#" onclick="navigateTo('about')">About</a></p></div>
+                <div><h4>Connect</h4><p><a href="https://wa.me/919460946036" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="mailto:analyst-numeto@outlook.com">Email Us</a></p></div>
+            </div>
+            <div class="footer-divider">© 2026 Numeto.in. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════ PAGE 4: ABOUT + DATA ANALYSIS ═══════════════ -->
+    <div class="page" id="page-about">
+        <section class="section">
+            <div class="section-inner">
+                <p class="section-label">About Numeto.in</p>
+                <h2 class="section-heading">Operational intelligence, financial clarity, absolute transparency.</h2>
+                <div class="about-block mt-32">
+                    <h3>Who We Are</h3>
+                    <p>Numeto.in is an operational intelligence platform built specifically for Indian e-commerce businesses. We transform fragmented marketplace data into unified, actionable dashboards that give founders and finance teams the clarity they need to make confident decisions. We don't just deliver reports — we deliver certainty in an uncertain e-commerce landscape.</p>
+                </div>
+                <div class="about-block">
+                    <h3>What is E-Commerce Data Analysis?</h3>
+                    <p>E-commerce data analysis is the systematic process of reconciling sales, returns, fees, and settlements across multiple marketplaces to reveal the true financial picture of your business. It encompasses:</p>
+                    <ul style="margin-top:8px;">
+                        <li><strong>Reconciliation</strong> — matching every order to its actual settlement</li>
+                        <li><strong>Profitability Analysis</strong> — understanding which SKUs and channels drive real profit</li>
+                        <li><strong>Operational Visibility</strong> — tracking returns, RTOs, cancellations, and lost shipments</li>
+                        <li><strong>Settlement Tracking</strong> — predicting and verifying marketplace payouts</li>
+                        <li><strong>Business Intelligence</strong> — converting raw data into strategic insight</li>
+                    </ul>
+                </div>
+                <div class="benefits-grid">
+                    <div class="about-block" style="margin-bottom:0;">
+                        <h3>
+                            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="#1a7a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                            Short-Term Benefits
+                        </h3>
+                        <ul>
+                            <li>Identifying hidden losses within weeks</li>
+                            <li>Reducing revenue leakages from unclaimed returns</li>
+                            <li>Payment clarity — know what you'll receive</li>
+                            <li>Tracking return patterns that hurt margins</li>
+                        </ul>
+                    </div>
+                    <div class="about-block" style="margin-bottom:0;">
+                        <h3>
+                            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="#1a7a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/>
+                                <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/>
+                                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                            </svg>
+                            Long-Term Benefits
+                        </h3>
+                        <ul>
+                            <li>Strategic decisions backed by data, not intuition</li>
+                            <li>Smarter inventory planning across channels</li>
+                            <li>Profitability scaling with clear unit economics</li>
+                            <li>Accurate forecasting for growth planning</li>
+                            <li>Operational maturity — run e-commerce like an enterprise</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="text-align:center;margin-top:32px;font-weight:500;color:var(--text-secondary);">Numeto.in is your long-term strategic intelligence partner — not a one-time service.</p>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-inner">
+                <div><h4>Numeto<span style="color:var(--accent-green);">.</span>in</h4><p>Certainty in E-Commerce Uncertainty</p><p class="footer-disclaimer">Numeto.in is not affiliated with any e-commerce platform.</p></div>
+                <div><h4>Pages</h4><p><a href="#" onclick="navigateTo('home')">Home</a></p><p><a href="#" onclick="navigateTo('dashboard')">Dashboard</a></p><p><a href="#" onclick="navigateTo('pricing')">Pricing</a></p><p><a href="#" onclick="navigateTo('about')">About</a></p></div>
+                <div><h4>Connect</h4><p><a href="https://wa.me/919460946036" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="mailto:analyst-numeto@outlook.com">Email Us</a></p></div>
+            </div>
+            <div class="footer-divider">© 2026 Numeto.in. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════ MODAL OVERLAY ═══════════════ -->
+    <div class="modal-overlay" id="dashboardModal" aria-hidden="true">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeDashboardModal()" aria-label="Close dashboard preview">✕</button>
+            <div class="modal-iframe-wrapper">
+                <iframe title="Interactive Dashboard Preview" src="https://app.powerbi.com/view?r=eyJrIjoiNDY2YjJjNTYtNzY5NC00MjlkLWIyNmItOWQ4ZDExYzkwNjIzIiwidCI6ImRlZmQ3YTE3LWZhZWUtNGE0Mi1hZDMwLWU5Yzk2YmU2NDA1ZCJ9" frameborder="0" allowFullScreen="true" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════ WHATSAPP FLOATING BUTTON ═══════════════ -->
+    <a href="https://wa.me/919460946036?text=Hi%20Numeto.in%20team%2C%20I'd%20like%20to%20know%20more" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        function navigateTo(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageName);
+            if (target) {
+                target.classList.add('active');
+                target.style.animation = 'none';
+                target.offsetHeight;
+                target.style.animation = 'fadeSlideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
+            }
+            document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.remove('active'));
+            const navLink = document.querySelector(`.nav-links a[data-page="${pageName}"]`);
+            if (navLink) navLink.classList.add('active');
+            document.getElementById('navLinks').classList.remove('open');
+            document.getElementById('mobileToggle').classList.remove('active');
+            document.getElementById('mobileToggle').setAttribute('aria-expanded', 'false');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.location.hash = pageName;
+        }
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            mobileToggle.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        function openDashboardModal() {
+            const modal = document.getElementById('dashboardModal');
+            modal.classList.add('visible');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDashboardModal() {
+            const modal = document.getElementById('dashboardModal');
+            modal.classList.remove('visible');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('dashboardModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDashboardModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeDashboardModal();
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        function handleHash() {
+            const hash = window.location.hash.replace('#', '');
+            const validPages = ['home', 'dashboard', 'pricing', 'about'];
+            if (validPages.includes(hash)) {
+                navigateTo(hash);
+            }
+        }
+        window.addEventListener('hashchange', handleHash);
+        handleHash();
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('toggle', function() {
+                const summary = this.querySelector('summary span');
+                if (summary) {
+                    summary.textContent = this.open ? '−' : '+';
+                }
+            });
+        });
+
+        const marqueeTrack = document.getElementById('marqueeTrack');
+        if (marqueeTrack) {
+            const clone = marqueeTrack.innerHTML;
+            marqueeTrack.innerHTML += clone;
+        }
+
+        // Disable right-click context menu site-wide
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+
+        console.log('%c Numeto.in %c Certainty in E-Commerce Uncertainty ',
+            'background:#1a7a3a;color:#fff;padding:6px 12px;border-radius:4px;font-weight:700;font-size:14px;',
+            'color:#1a1a1a;font-weight:500;');
+    </script>
+</body>
+</html>
